@@ -15,16 +15,36 @@ exclude = ["website/", "public/", "docs/", ".github/", ".husky/"]
 name = "mdt"
 path = "src/main.rs"
 
+[workspace]
+resolver = "3"
+members = [
+  "apps/mdt",
+  "crates/mdt-core",
+  "crates/mdt-markdown",
+  "crates/mdt-tui",
+]
+
+[workspace.dependencies]
+anyhow = "1"
+pulldown-cmark = { version = "0.13", default-features = false, features = [
+  "simd",
+] }
+syntect = { version = "5", default-features = false, features = [
+  "default-fancy",
+] }
+unicode-width = "0.2"
+unicode-segmentation = "1"
+
 [dependencies]
 ratatui = "0.30"
 crossterm = "0.29"
-pulldown-cmark = { version = "0.13", default-features = false, features = ["simd"] }
-syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+pulldown-cmark = { workspace = true }
+syntect = { workspace = true }
 tui-tree-widget = "0.24"
 ratatui-textarea = "0.8"
-unicode-width = "0.2"
-unicode-segmentation = "1"
-anyhow = "1"
+unicode-width = { workspace = true }
+unicode-segmentation = { workspace = true }
+anyhow = { workspace = true }
 terminal-colorsaurus = "1"
 open = "5"
 clap = { version = "4", features = ["derive"] }
