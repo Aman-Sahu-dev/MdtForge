@@ -2,7 +2,7 @@
 
 use ratatui::style::{Modifier, Style};
 
-use crate::palette;
+use mdt_markdown::palette;
 
 // ── Existing modal styles (preserved) ──────────────────────────────────
 

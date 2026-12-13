@@ -11,8 +11,8 @@
 use pulldown_cmark::{Options, Parser};
 use ratatui::text::Span;
 
-pub(crate) mod blocks;
-pub(crate) mod syntax;
+pub mod blocks;
+pub mod syntax;
 mod wrap;
 use syntax::no_color;
 mod renderer;
@@ -20,8 +20,8 @@ mod theme;
 use renderer::Renderer;
 use theme::*;
 
-pub(crate) use blocks::{rewrap_blocks, RenderedBlock};
-pub(crate) use renderer::{deduplicate_links, LinkInfo};
+pub use blocks::{rewrap_blocks, RenderedBlock};
+pub use renderer::{deduplicate_links, LinkInfo};
 
 #[cfg(test)]
 mod test_helpers;
@@ -55,7 +55,7 @@ pub fn render_markdown(
 /// This is the expensive "phase 1" of the split pipeline — parses markdown and
 /// syntax-highlights all code blocks. The result can be cached and cheaply re-wrapped
 /// to different widths via [`rewrap_blocks`].
-pub(crate) fn render_markdown_blocks(input: &str) -> (Vec<RenderedBlock>, Vec<LinkInfo>) {
+pub fn render_markdown_blocks(input: &str) -> (Vec<RenderedBlock>, Vec<LinkInfo>) {
     let cleaned = input.replace('\t', "    ");
 
     if no_color() {
@@ -93,7 +93,7 @@ pub(crate) fn render_markdown_blocks(input: &str) -> (Vec<RenderedBlock>, Vec<Li
 ///
 /// The returned `Vec<usize>` has one entry per block: the source line (0-based)
 /// where that block starts. Used by live preview for accurate scroll sync.
-pub(crate) fn render_markdown_blocks_with_source_map(
+pub fn render_markdown_blocks_with_source_map(
     input: &str,
 ) -> (Vec<RenderedBlock>, Vec<LinkInfo>, Vec<usize>) {
     let cleaned = input.replace('\t', "    ");

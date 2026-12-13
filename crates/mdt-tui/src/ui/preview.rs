@@ -11,8 +11,8 @@ use ratatui::widgets::{
 };
 use ratatui::Frame;
 
-use crate::app::App;
-use crate::markdown::rewrap_blocks;
+use mdt_core::app::App;
+use mdt_markdown::markdown::rewrap_blocks;
 
 /// Draw the preview pane with virtual scrolling.
 ///
@@ -285,8 +285,8 @@ mod tests {
     use ratatui::layout::Position;
     use ratatui::Terminal;
 
-    use crate::app::App;
     use crate::test_util::TempTestDir;
+    use mdt_core::app::App;
 
     #[test]
     fn highlight_span_no_match_returns_original() {

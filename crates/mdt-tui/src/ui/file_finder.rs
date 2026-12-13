@@ -7,7 +7,7 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use super::{modal, theme};
-use crate::app::App;
+use mdt_core::app::App;
 
 const POPUP_WIDTH: u16 = 50;
 

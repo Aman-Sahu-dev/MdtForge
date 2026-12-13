@@ -3,6 +3,8 @@
 //! These tests create an `App`, feed multi-key sequences via `handle_event`,
 //! render to a `TestBackend`, and assert on both app state and terminal output.
 
+mod common;
+
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyEventState, KeyModifiers};
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -10,9 +12,9 @@ use ratatui::layout::Position;
 use ratatui::style::Color;
 use ratatui::Terminal;
 
-use crate::app::{App, AppMode, Focus};
-use crate::test_util::TempTestDir;
-use crate::ui;
+use common::TempTestDir;
+use mdt_core::app::{App, AppMode, Focus, Overlay};
+use mdt_tui::ui;
 
 /// Create a plain key press event.
 fn key(code: KeyCode) -> KeyEvent {
@@ -197,7 +199,7 @@ fn help_overlay_renders_and_dismisses() {
 
     // Open help
     app.handle_event(key(KeyCode::Char('?')));
-    assert!(matches!(app.overlay, crate::app::Overlay::Help));
+    assert!(matches!(app.overlay, Overlay::Help));
 
     let text = render(&mut terminal, &mut app);
     assert!(text.contains("Help"));
@@ -205,7 +207,7 @@ fn help_overlay_renders_and_dismisses() {
 
     // Esc dismisses
     app.handle_event(key(KeyCode::Esc));
-    assert!(matches!(app.overlay, crate::app::Overlay::None));
+    assert!(matches!(app.overlay, Overlay::None));
 }
 
 // ── Full render with file tree ─────────────────────────────────────────

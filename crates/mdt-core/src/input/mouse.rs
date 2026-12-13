@@ -4,7 +4,7 @@ use ratatui::layout::Position;
 use crate::app::{App, Focus};
 
 impl App {
-    pub(crate) fn handle_mouse(&mut self, mouse: MouseEvent) {
+    pub fn handle_mouse(&mut self, mouse: MouseEvent) {
         match mouse.kind {
             MouseEventKind::ScrollDown => {
                 if self.is_in_preview(mouse.column, mouse.row) {

@@ -15,8 +15,8 @@ use ratatui::style::Style;
 use ratatui::widgets::Block;
 use ratatui::Frame;
 
-use crate::app::{App, Overlay, SplitOrientation};
-use crate::markdown::LinkInfo;
+use mdt_core::app::{App, Overlay, SplitOrientation};
+use mdt_markdown::markdown::LinkInfo;
 
 /// Minimum editor area width (columns) for horizontal preview split.
 const MIN_HORIZONTAL_WIDTH: u16 = 40;

@@ -5,7 +5,7 @@ use ratatui::widgets::{Block, Borders, Padding, Paragraph};
 use ratatui::Frame;
 use tui_tree_widget::Tree;
 
-use crate::app::{App, Focus};
+use mdt_core::app::{App, Focus};
 
 pub(super) fn draw_file_list(frame: &mut Frame, app: &mut App, area: ratatui::layout::Rect) {
     // Use filtered tree items if file search is active, otherwise full tree.

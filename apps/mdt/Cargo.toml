@@ -1,6 +1,34 @@
 [package]
+name = "mdtui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A fast terminal-based Markdown viewer and editor built with Rust."
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["markdown", "terminal", "tui", "editor", "cli"]
+categories = ["command-line-utilities", "text-editors"]
+
+[[bin]]
 name = "mdt"
-version = "0.1.0"
-edition = "2024"
+path = "src/main.rs"
 
 [dependencies]
+mdt-core = { workspace = true }
+mdt-markdown = { workspace = true }
+mdt-tui = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+crossterm = { workspace = true }
+fs2 = { workspace = true }
+fuzzy-matcher = { workspace = true }
+notify = { workspace = true }
+open = { workspace = true }
+ratatui = { workspace = true }
+terminal-colorsaurus = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

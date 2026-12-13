@@ -7,7 +7,7 @@ use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
-use crate::app::{App, AppMode, SplitOrientation};
+use mdt_core::app::{App, AppMode, SplitOrientation};
 
 /// Draw the status bar at the bottom of the screen.
 pub fn draw_status_bar(frame: &mut Frame, app: &App, area: Rect) {

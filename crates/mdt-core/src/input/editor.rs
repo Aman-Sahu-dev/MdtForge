@@ -4,7 +4,7 @@ use ratatui::widgets::{Block, Borders};
 use ratatui_textarea::TextArea;
 
 use crate::app::{App, AppMode};
-use crate::markdown::{deduplicate_links, render_markdown_blocks, rewrap_blocks};
+use mdt_markdown::markdown::{deduplicate_links, render_markdown_blocks, rewrap_blocks};
 
 impl App {
     /// Handle key events in Insert mode — forward to TextArea.
@@ -132,7 +132,7 @@ impl App {
     }
 
     /// Enter the editor: create TextArea from current file content.
-    pub(crate) fn enter_editor(&mut self) {
+    pub fn enter_editor(&mut self) {
         if self.stdin_mode {
             self.status_message = "Read-only (stdin)".to_string();
             return;

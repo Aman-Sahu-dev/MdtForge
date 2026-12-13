@@ -101,7 +101,7 @@ pub(crate) fn scope_matchers() -> &'static ScopeMatchers {
 /// Syntect lazily compiles regexes on first `parse_line` call per syntax definition.
 /// Running this on a background thread at startup eliminates the ~30ms-per-language
 /// stall on the first real file open.
-pub(crate) fn prewarm_syntaxes() {
+pub fn prewarm_syntaxes() {
     let ss = syntax_set();
     let matchers = scope_matchers();
     let langs = [

@@ -8,7 +8,7 @@ use ratatui::Frame;
 use unicode_width::UnicodeWidthStr;
 
 use super::{modal, theme};
-use crate::markdown::LinkInfo;
+use mdt_markdown::markdown::LinkInfo;
 
 pub(super) fn draw_links_overlay(
     frame: &mut Frame,
