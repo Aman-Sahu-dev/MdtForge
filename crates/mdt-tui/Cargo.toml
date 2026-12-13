@@ -1,0 +1,19 @@
+[package]
+name = "mdt-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mdt-core = { workspace = true }
+mdt-markdown = { workspace = true }
+ratatui = { workspace = true }
+ratatui-textarea = { workspace = true }
+tui-tree-widget = { workspace = true }
+unicode-width = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
