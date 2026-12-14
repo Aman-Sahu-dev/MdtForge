@@ -277,7 +277,7 @@ mod tests {
         app.handle_normal_key(key);
 
         assert_eq!(app.mode, AppMode::Command);
-        assert!(app.command_buffer.is_empty());
+        assert_eq!(app.command_buffer, "");
     }
 
     #[test]
@@ -290,7 +290,7 @@ mod tests {
 
         assert_eq!(app.mode, AppMode::Search);
         assert!(app.search.active);
-        assert!(app.search.query.is_empty());
+        assert_eq!(app.search.query, "");
     }
 
     #[test]
@@ -539,7 +539,7 @@ mod tests {
         app.handle_normal_key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE));
 
         assert!(!app.search.active);
-        assert!(app.search.query.is_empty());
+        assert_eq!(app.search.query, "");
     }
 
     #[test]

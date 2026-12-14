@@ -259,7 +259,7 @@ fn paragraph_wraps_to_width() {
     // Should produce multiple lines.
     assert!(content.len() > 1, "Expected wrapping, got: {content:?}");
     // Every line should fit within the specified width.
-    assert!(max_line_width(&text) <= 30, "Line exceeded width 30: {content:?}",);
+    assert!(max_line_width(&text) <= 30, "Line exceeded width 30: {content:?}");
 }
 
 #[test]
@@ -291,7 +291,7 @@ fn blockquote_bars_on_all_wrapped_lines() {
     assert!(content.len() > 1, "Expected wrapping, got: {content:?}");
     // Every line must start with the blockquote bar.
     for (i, line) in content.iter().enumerate() {
-        assert!(line.starts_with("\u{258e} "), "Line {i} missing blockquote bar: {line:?}",);
+        assert!(line.starts_with("\u{258e} "), "Line {i} missing blockquote bar: {line:?}");
     }
 }
 
@@ -318,7 +318,7 @@ fn list_hanging_indent() {
     let content = text_content(&text);
     assert!(content.len() > 1, "Expected wrapping, got: {content:?}");
     // First line should have the bullet marker.
-    assert!(content[0].contains('\u{2022}'), "First line missing bullet: {:?}", content[0],);
+    assert!(content[0].contains('\u{2022}'), "First line missing bullet: {:?}", content[0]);
     // Continuation lines should start with whitespace (hanging indent), not bullet.
     for (i, line) in content.iter().enumerate().skip(1) {
         assert!(
@@ -346,7 +346,7 @@ fn ordered_list_hanging_indent() {
     assert!(has_one, "Missing '1.' marker in: {content:?}");
     assert!(has_two, "Missing '2.' marker in: {content:?}");
     // All lines fit within width.
-    assert!(max_line_width(&text) <= 20, "Line exceeded width 20: {content:?}",);
+    assert!(max_line_width(&text) <= 20, "Line exceeded width 20: {content:?}");
     // Continuation lines of the first item should have hanging indent.
     // First item starts with "1. ", continuation lines should start with spaces.
     let first_item_lines: Vec<_> = content.iter().take_while(|l| !l.contains("2. ")).collect();
@@ -388,7 +388,7 @@ fn code_block_truncated_at_width() {
     let text = render_at_width(input, 30);
     let content = text_content(&text);
     // All lines must fit within 30 columns.
-    assert!(max_line_width(&text) <= 30, "Code block line exceeded width 30: {content:?}",);
+    assert!(max_line_width(&text) <= 30, "Code block line exceeded width 30: {content:?}");
     // Border chars must be intact.
     let joined = content.join("\n");
     assert!(joined.contains('┌'), "Missing code block header");
@@ -419,7 +419,7 @@ fn table_truncated_at_width() {
     let text = render_at_width(input, 30);
     let content = text_content(&text);
     // All lines must fit within 30 columns.
-    assert!(max_line_width(&text) <= 30, "Table line exceeded width 30: {content:?}",);
+    assert!(max_line_width(&text) <= 30, "Table line exceeded width 30: {content:?}");
     // Table borders must be intact.
     let joined = content.join("\n");
     assert!(joined.contains('┌'), "Missing table top border");

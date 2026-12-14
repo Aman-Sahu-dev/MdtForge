@@ -45,12 +45,12 @@ fn clear_search_resets_all_fields() {
     app.clear_search();
 
     assert!(!app.search.active);
-    assert!(app.search.query.is_empty());
-    assert!(app.search.matches.is_empty());
+    assert_eq!(app.search.query, "");
+    assert_eq!(app.search.matches, [] as [usize; 0]);
     assert_eq!(app.search.current, 0);
     assert!(app.tree.filtered_tree_items.is_none());
     assert!(app.tree.filtered_path_map.is_none());
-    assert!(app.status_message.is_empty());
+    assert_eq!(app.status_message, "");
 }
 
 // ── State machine transitions ──────────────────────────────────
@@ -254,7 +254,7 @@ fn open_file_succeeds_for_small_file() {
     let mut app = App::new(dir.path(), Color::Reset).unwrap();
     app.open_file(&md_path);
 
-    assert!(app.status_message.is_empty());
+    assert_eq!(app.status_message, "");
     assert_eq!(app.document.current_file, Some(md_path));
 }
 
@@ -298,7 +298,7 @@ fn update_live_preview_renders_editor_content() {
 
     app.update_live_preview();
 
-    assert!(!app.live_preview.rendered_lines.is_empty());
+    assert_ne!(app.live_preview.rendered_lines, [] as [ratatui::text::Line<'_>; 0]);
 }
 
 /// End-to-end test: full user flow through handle_event() for Space+p in editor.
@@ -366,7 +366,7 @@ fn from_stdin_creates_app_in_stdin_mode() {
     assert_eq!(app.focus, Focus::Preview);
     assert!(!app.show_file_tree);
     assert!(app.document.current_file.is_none());
-    assert!(!app.document.rendered_lines.is_empty());
+    assert_ne!(app.document.rendered_lines, [] as [ratatui::text::Line<'_>; 0]);
     assert!(!app.document.rendered_blocks.is_empty());
 }
 

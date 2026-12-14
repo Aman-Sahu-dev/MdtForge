@@ -40,7 +40,7 @@ impl App {
             })
             .collect();
 
-        scored.sort_by(|a, b| b.0.cmp(&a.0));
+        scored.sort_by_key(|a| std::cmp::Reverse(a.0));
         self.file_finder.results = scored.into_iter().map(|(_, rel, abs)| (rel, abs)).collect();
     }
 
@@ -133,7 +133,7 @@ mod tests {
         assert!(matches!(app.overlay, Overlay::FileFinder));
         assert_eq!(app.file_finder.results.len(), 3);
         assert_eq!(app.file_finder.selected, 0);
-        assert!(app.file_finder.query.is_empty());
+        assert_eq!(app.file_finder.query, "");
         // Sorted alphabetically
         assert_eq!(app.file_finder.results[0].0, "a.md");
         assert_eq!(app.file_finder.results[1].0, "b.md");
@@ -152,7 +152,9 @@ mod tests {
 
         // Only files, not directories
         for (rel, _) in &app.file_finder.results {
-            assert!(rel.ends_with(".md"));
+            assert!(std::path::Path::new(rel)
+                .extension()
+                .is_some_and(|ext| ext.eq_ignore_ascii_case("md")));
         }
     }
 
@@ -258,7 +260,7 @@ mod tests {
 
         // First Esc clears query
         app.handle_file_finder_key(key(KeyCode::Esc));
-        assert!(app.file_finder.query.is_empty());
+        assert_eq!(app.file_finder.query, "");
         assert!(matches!(app.overlay, Overlay::FileFinder));
 
         // Second Esc closes overlay

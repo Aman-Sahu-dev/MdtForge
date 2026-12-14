@@ -122,7 +122,7 @@ mod tests {
         app.handle_command_key(key);
 
         assert_eq!(app.mode, AppMode::Normal);
-        assert!(app.command_buffer.is_empty());
+        assert_eq!(app.command_buffer, "");
     }
 
     #[test]
@@ -201,7 +201,7 @@ mod tests {
         // Pop the last char
         app.handle_command_key(KeyEvent::new(KeyCode::Backspace, KeyModifiers::NONE));
 
-        assert!(app.command_buffer.is_empty());
+        assert_eq!(app.command_buffer, "");
         assert_eq!(app.mode, AppMode::Normal);
     }
 
@@ -217,7 +217,7 @@ mod tests {
         app.handle_command_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE));
 
         assert_eq!(app.mode, AppMode::Normal);
-        assert!(app.command_buffer.is_empty());
+        assert_eq!(app.command_buffer, "");
         assert!(app.should_quit);
     }
 

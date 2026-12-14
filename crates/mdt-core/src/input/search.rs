@@ -187,7 +187,7 @@ mod tests {
 
         assert_eq!(app.mode, AppMode::Normal);
         assert!(!app.search.active);
-        assert!(app.search.query.is_empty());
+        assert_eq!(app.search.query, "");
     }
 
     #[test]
@@ -234,7 +234,7 @@ mod tests {
 
         app.perform_document_search();
 
-        assert!(app.search.matches.is_empty());
+        assert_eq!(app.search.matches, [] as [usize; 0]);
         assert!(app.status_message.to_lowercase().contains("not found"));
     }
 
