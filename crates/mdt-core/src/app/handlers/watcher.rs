@@ -192,7 +192,7 @@ mod tests {
         app.status_message.clear();
 
         app.handle_fs_event(FsEvent::FileModified(dir.path().join("b.md")));
-        assert!(app.status_message.is_empty());
+        assert_eq!(app.status_message, "");
     }
 
     #[test]
@@ -207,7 +207,7 @@ mod tests {
 
         // File content on disk is identical — should be a no-op.
         app.handle_fs_event(FsEvent::FileModified(file));
-        assert!(app.status_message.is_empty());
+        assert_eq!(app.status_message, "");
     }
 
     // ── handle_entry_created ─────────────────────────────────────
@@ -272,7 +272,7 @@ mod tests {
         app.handle_fs_event(FsEvent::EntryRemoved(file));
 
         assert!(app.document.current_file.is_none());
-        assert!(app.document.file_content.is_empty());
+        assert_eq!(app.document.file_content, "");
         assert_eq!(app.status_message, "File deleted");
     }
 

@@ -279,7 +279,7 @@ mod tests {
         app.handle_insert_key(key);
 
         assert_eq!(app.mode, AppMode::Normal);
-        assert!(app.status_message.is_empty());
+        assert_eq!(app.status_message, "");
     }
 
     #[test]

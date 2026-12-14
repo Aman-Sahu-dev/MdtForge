@@ -203,7 +203,7 @@ mod tests {
         app.cancel_file_op();
 
         assert!(matches!(app.overlay, Overlay::None));
-        assert!(app.file_op_input.is_empty());
+        assert_eq!(app.file_op_input, "");
     }
 
     #[test]
@@ -217,7 +217,7 @@ mod tests {
         app.start_create_file();
 
         assert!(matches!(app.overlay, Overlay::FileOp(FileOp::CreateFile { .. })));
-        assert!(app.file_op_input.is_empty());
+        assert_eq!(app.file_op_input, "");
     }
 
     #[test]
@@ -271,7 +271,7 @@ mod tests {
         app.start_move();
 
         assert!(matches!(app.overlay, Overlay::FileOp(FileOp::Move { .. })));
-        assert!(app.file_op_input.is_empty());
+        assert_eq!(app.file_op_input, "");
     }
 
     #[test]
@@ -351,7 +351,7 @@ mod tests {
         app.confirm_file_op();
 
         // Should return silently without creating anything
-        assert!(app.status_message.is_empty());
+        assert_eq!(app.status_message, "");
     }
 
     #[test]
@@ -419,6 +419,6 @@ mod tests {
 
         // Typing chars should do nothing in delete confirmation
         app.handle_file_op_key(key(KeyCode::Char('y')));
-        assert!(app.file_op_input.is_empty());
+        assert_eq!(app.file_op_input, "");
     }
 }

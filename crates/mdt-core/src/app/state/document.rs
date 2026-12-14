@@ -312,13 +312,13 @@ mod tests {
         doc.clear();
 
         assert!(doc.current_file.is_none());
-        assert!(doc.file_content.is_empty());
-        assert!(doc.rendered_lines.is_empty());
-        assert!(doc.rendered_lines_lower.is_empty());
+        assert_eq!(doc.file_content, "");
+        assert_eq!(doc.rendered_lines, [] as [Line<'_>; 0]);
+        assert_eq!(doc.rendered_lines_lower, [] as [String; 0]);
         assert!(doc.rendered_blocks.is_empty());
         assert!(doc.links.is_empty());
-        assert!(doc.heading_line_offsets.is_empty());
-        assert!(doc.block_line_starts.is_empty());
+        assert_eq!(doc.heading_line_offsets, [] as [usize; 0]);
+        assert_eq!(doc.block_line_starts, [] as [usize; 0]);
         assert_eq!(doc.scroll_offset, 0);
     }
 

@@ -112,8 +112,8 @@ fn build_items_recursive(
 ///
 /// This is cheaper than [`build_tree_items`] because it skips all `fs::read_dir`
 /// calls — the expensive I/O that dominates incremental refreshes.
-pub fn rebuild_tree_from_map(
-    path_map: &mut HashMap<String, (PathBuf, bool)>,
+pub fn rebuild_tree_from_map<S: std::hash::BuildHasher>(
+    path_map: &mut HashMap<String, (PathBuf, bool), S>,
 ) -> Vec<TreeItem<'static, String>> {
     // Pre-group entries by parent directory for efficient lookup.
     let mut by_parent: HashMap<&str, Vec<(&str, &str, bool)>> = HashMap::new();
